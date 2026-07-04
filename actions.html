@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez les actions humanitaires menées par le Lions Club Majunga.">
+    <title>Nos Actions – Lions Club Majunga</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="navbar-shell">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">🦁</div>
+                    <div class="logo-text">
+                        <span class="logo-title">Lions Club</span>
+                        <span class="logo-subtitle">Majunga</span>
+                    </div>
+                </a>
+
+                <nav class="nav" id="nav">
+                    <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Accueil</a></li>
+                    <li><a href="a-propos.html" class="nav-link">À propos</a></li>
+                    <li><a href="actions.html" class="nav-link active">Nos Actions</a></li>
+                    <li><a href="projets.html" class="nav-link">Projets</a></li>
+                    <li><a href="evenements.html" class="nav-link">Événements</a></li>
+                    <li><a href="galerie.html" class="nav-link">Galerie</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+                    <div class="nav-btn">
+                        <a href="rejoindre.html" class="btn btn-primary btn-sm">Nous rejoindre</a>
+                    </div>
+                </nav>
+
+                <div class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <section class="page-banner" style="background-image: linear-gradient(135deg, rgba(11,45,84,0.90) 0%, rgba(26,115,181,0.80) 55%, rgba(15,80,140,0.85) 100%), url('image/arriereplan-action.jpg');">
+        <div class="page-banner-photo pos-top-right" style="background-image: url('image/pastilles_action.jpg');"></div>
+        <div class="page-banner-photo pos-top-left" style="background-image: url('image/education_1.webp');"></div>
+        <div class="page-banner-photo pos-bottom-right" style="background-image: url('image/galerie_5.webp');"></div>
+        <div class="page-banner-photo pos-bottom-left" style="background-image: url('image/cause1.webp');"></div>
+        <div class="container page-banner-content">
+            <div class="breadcrumb"><a href="index.html">Accueil</a> &nbsp;/&nbsp; Nos Actions</div>
+            <h1>Nos Actions</h1>
+            <div class="section-line"></div>
+            <p>Santé, éducation, aide alimentaire, environnement : découvrez les domaines dans lesquels nous intervenons au quotidien.</p>
+        </div>
+    </section>
+
+<section class="section" id="actions">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Nos actions</span>
+                <h2 class="section-title">Ce que nous faisons pour la <span>communauté</span></h2>
+                <div class="section-line"></div>
+                <p class="section-desc">Découvrez les différentes actions que nous menons pour améliorer la vie de milliers de personnes.</p>
+            </div>
+            <div class="actions-grid" data-list-id="actions-grid">
+                <div class="action-card fade-up" style="transition-delay: 0.1s;">
+                    <div class="action-img health">🏥</div>
+                    <div class="action-body">
+                        <h3>Santé</h3>
+                        <p>Campagnes de dépistage, soins médicaux gratuits, distribution de médicaments et sensibilisation à la santé.</p>
+                        <a href="#" class="btn btn-outline btn-sm">En savoir plus</a>
+                    </div>
+                </div>
+                <div class="action-card fade-up" style="transition-delay: 0.2s;">
+                    <div class="action-img education">🎓</div>
+                    <div class="action-body">
+                        <h3>Éducation</h3>
+                        <p>Soutien scolaire, fourniture de matériel pédagogique, bourses d'études et construction d'infrastructures éducatives.</p>
+                        <a href="#" class="btn btn-outline btn-sm">En savoir plus</a>
+                    </div>
+                </div>
+                <div class="action-card fade-up" style="transition-delay: 0.3s;">
+                    <div class="action-img food">🍽️</div>
+                    <div class="action-body">
+                        <h3>Aide alimentaire</h3>
+                        <p>Distribution de repas et de colis alimentaires aux familles vulnérables et aux enfants en situation de malnutrition.</p>
+                        <a href="#" class="btn btn-outline btn-sm">En savoir plus</a>
+                    </div>
+                </div>
+                <div class="action-card fade-up" style="transition-delay: 0.4s;">
+                    <div class="action-img environment">🌱</div>
+                    <div class="action-body">
+                        <h3>Environnement</h3>
+                        <p>Reboisement, sensibilisation écologique, nettoyage de plages et actions de protection de la biodiversité locale.</p>
+                        <a href="#" class="btn btn-outline btn-sm">En savoir plus</a>
+                    </div>
+                </div>
+                <div class="action-card fade-up" style="transition-delay: 0.5s;">
+                    <div class="action-img support">🫶</div>
+                    <div class="action-body">
+                        <h3>Soutien aux vulnérables</h3>
+                        <p>Accompagnement des personnes âgées, des orphelins et des personnes en situation de handicap.</p>
+                        <a href="#" class="btn btn-outline btn-sm">En savoir plus</a>
+                    </div>
+                </div>
+                <div class="action-card fade-up" style="transition-delay: 0.6s;">
+                    <div class="action-img donation">💝</div>
+                    <div class="action-body">
+                        <h3>Collecte de dons</h3>
+                        <p>Organisation de collectes de fonds et de dons matériels pour financer nos projets humanitaires.</p>
+                        <a href="#" class="btn btn-outline btn-sm">En savoir plus</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo" style="margin-bottom:8px;">
+                        <div class="logo-icon">🦁</div>
+                        <div class="logo-text">
+                            <span class="logo-title" style="color:var(--white);">Lions Club</span>
+                            <span class="logo-subtitle" style="color:rgba(255,255,255,0.5);">Majunga</span>
+                        </div>
+                    </div>
+                    <p data-edit-id="footer-about">Le Lions Club Majunga œuvre depuis plus de 25 ans pour le bien-être de la communauté à travers des actions humanitaires, éducatives et sanitaires.</p>
+                    <div class="footer-social">
+                        <a href="#" title="Facebook">📘</a>
+                        <a href="#" title="Instagram">📸</a>
+                        <a href="#" title="Twitter">🐦</a>
+                        <a href="#" title="LinkedIn">💼</a>
+                        <a href="#" title="YouTube">🎬</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Liens rapides</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">→ Accueil</a></li>
+                        <li><a href="a-propos.html">→ À propos</a></li>
+                        <li><a href="actions.html">→ Nos Actions</a></li>
+                        <li><a href="projets.html">→ Nos Projets</a></li>
+                        <li><a href="evenements.html">→ Événements</a></li>
+                        <li><a href="galerie.html">→ Galerie</a></li>
+                        <li><a href="contact.html">→ Contact</a></li>
+                        <li><a href="rejoindre.html">→ Nous rejoindre</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Nos actions</h4>
+                    <ul class="footer-links">
+                        <li><a href="actions.html">→ Santé</a></li>
+                        <li><a href="actions.html">→ Éducation</a></li>
+                        <li><a href="actions.html">→ Aide alimentaire</a></li>
+                        <li><a href="actions.html">→ Environnement</a></li>
+                        <li><a href="actions.html">→ Soutien social</a></li>
+                        <li><a href="actions.html">→ Collecte de dons</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Coordonnées</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <span class="footer-contact-icon">📍</span>
+                            <span>Rue du Commerce, Majunga 401, Madagascar</span>
+                        </li>
+                        <li>
+                            <span class="footer-contact-icon">📞</span>
+                            <span>+261 34 00 000 00</span>
+                        </li>
+                        <li>
+                            <span class="footer-contact-icon">✉️</span>
+                            <span>contact@lionsclubmajunga.mg</span>
+                        </li>
+                    </ul>
+                    <div class="footer-hours">
+                        <h5>🕐 Horaires</h5>
+                        <p>Lundi – Vendredi : 08h00 – 17h00</p>
+                        <p>Samedi : 09h00 – 12h00</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 Lions Club Majunga. Tous droits réservés.</span>
+                <span>Conçu avec ❤️ pour la communauté</span>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" title="Retour en haut">↑</button>
+
+
+    <script src="content-loader.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

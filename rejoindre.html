@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Devenez membre du Lions Club Majunga : avantages, engagement et démarches d'adhésion.">
+    <title>Nous rejoindre – Lions Club Majunga</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="navbar-shell">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">🦁</div>
+                    <div class="logo-text">
+                        <span class="logo-title">Lions Club</span>
+                        <span class="logo-subtitle">Majunga</span>
+                    </div>
+                </a>
+
+                <nav class="nav" id="nav">
+                    <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Accueil</a></li>
+                    <li><a href="a-propos.html" class="nav-link">À propos</a></li>
+                    <li><a href="actions.html" class="nav-link">Nos Actions</a></li>
+                    <li><a href="projets.html" class="nav-link">Projets</a></li>
+                    <li><a href="evenements.html" class="nav-link">Événements</a></li>
+                    <li><a href="galerie.html" class="nav-link">Galerie</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+                    <div class="nav-btn">
+                        <a href="rejoindre.html" class="btn btn-primary btn-sm" style="box-shadow:0 0 0 3px rgba(255,255,255,0.6);">Nous rejoindre</a>
+                    </div>
+                </nav>
+
+                <div class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <section class="page-banner" style="background-image: linear-gradient(135deg, rgba(11,45,84,0.90) 0%, rgba(26,115,181,0.80) 55%, rgba(15,80,140,0.85) 100%), url('image/arriereplan-rejoindre.jpg');">
+        <div class="page-banner-photo pos-top-right" style="background-image: url('image/pastilles-rejoindre_1.jpg');"></div>
+        <div class="page-banner-photo pos-top-left" style="background-image: url('image/pastilles-rejoindre_4.jpg');"></div>
+        <div class="page-banner-photo pos-bottom-right" style="background-image: url('image/pastilles-rejoindre_2.jpg');"></div>
+        <div class="page-banner-photo pos-bottom-left" style="background-image: url('image/pastilles-rejoindre_3.jpg');"></div>
+        <div class="container page-banner-content">
+            <div class="breadcrumb"><a href="index.html">Accueil</a> &nbsp;/&nbsp; Nous rejoindre</div>
+            <h1>Nous rejoindre</h1>
+            <div class="section-line"></div>
+            <p>Devenez membre du Lions Club Majunga et engagez-vous concrètement pour votre communauté.</p>
+        </div>
+    </section>
+
+<section class="section join-section" id="rejoindre">
+        <div class="container">
+            <div class="join-content">
+                <div data-edit-id="rejoindre-intro">
+                <span class="section-badge" style="background:rgba(255,255,255,0.15); color:var(--yellow-primary);">Nous rejoindre</span>
+                <h2 class="fade-up">Pourquoi rejoindre le <span style="color:var(--yellow-primary);">Lions Club</span> ?</h2>
+                <p class="fade-up" style="transition-delay: 0.1s;">Rejoindre le Lions Club Majunga, c'est s'engager pour une cause noble et intégrer une famille de cœur animée par le service.</p>
+                </div>
+                <div class="join-benefits fade-up" style="transition-delay: 0.2s;" data-list-id="rejoindre-benefits">
+                    <div class="join-benefit">
+                        <span class="join-benefit-icon">🫶</span>
+                        <span>Servir la communauté</span>
+                    </div>
+                    <div class="join-benefit">
+                        <span class="join-benefit-icon">🎯</span>
+                        <span>Développer son leadership</span>
+                    </div>
+                    <div class="join-benefit">
+                        <span class="join-benefit-icon">👥</span>
+                        <span>Rencontrer de nouvelles personnes</span>
+                    </div>
+                    <div class="join-benefit">
+                        <span class="join-benefit-icon">🌍</span>
+                        <span>Participer à des projets humanitaires</span>
+                    </div>
+                    <div class="join-benefit">
+                        <span class="join-benefit-icon">📈</span>
+                        <span>Développer ses compétences</span>
+                    </div>
+                    <div class="join-benefit">
+                        <span class="join-benefit-icon">🤝</span>
+                        <span>Intégrer un réseau international</span>
+                    </div>
+                </div>
+                <button type="button" id="openJoinModal" class="btn btn-primary fade-up" style="transition-delay: 0.3s;">Rejoindre le Lions Club</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="join-modal-overlay" id="joinModalOverlay">
+        <div class="join-modal-box">
+            <button type="button" class="join-modal-close" id="joinModalClose">✕</button>
+
+            <div id="joinModalContent">
+                <div class="join-modal-header">
+                    <div class="logo-icon" style="margin:0 auto;">🦁</div>
+                    <h2>Rejoindre le Lions Club Majunga</h2>
+                    <p>Complétez ce formulaire, un membre du bureau vous contactera rapidement.</p>
+                </div>
+
+                <form class="join-modal-form" id="joinForm" novalidate>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="joinFirstName">Prénom *</label>
+                            <input type="text" id="joinFirstName" placeholder="Votre prénom" required>
+                            <div class="form-error">Veuillez entrer votre prénom.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="joinLastName">Nom *</label>
+                            <input type="text" id="joinLastName" placeholder="Votre nom" required>
+                            <div class="form-error">Veuillez entrer votre nom.</div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="joinEmail">Email *</label>
+                            <input type="email" id="joinEmail" placeholder="votre@email.com" required>
+                            <div class="form-error">Veuillez entrer un email valide.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="joinPhone">Téléphone *</label>
+                            <input type="tel" id="joinPhone" placeholder="+261 34 00 000 00" required>
+                            <div class="form-error">Veuillez entrer votre téléphone.</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="joinProfession">Profession</label>
+                        <input type="text" id="joinProfession" placeholder="Votre profession">
+                    </div>
+                    <div class="form-group">
+                        <label for="joinSource">Comment avez-vous connu le Lions Club ? *</label>
+                        <select id="joinSource" required>
+                            <option value="">Sélectionnez une option</option>
+                            <option value="membre">Par un membre</option>
+                            <option value="reseaux">Réseaux sociaux</option>
+                            <option value="evenement">Un événement</option>
+                            <option value="presse">Presse / Radio</option>
+                            <option value="autre">Autre</option>
+                        </select>
+                        <div class="form-error">Veuillez sélectionner une option.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="joinMotivation">Votre motivation *</label>
+                        <textarea id="joinMotivation" placeholder="Dites-nous pourquoi vous souhaitez rejoindre le Lions Club Majunga..." required></textarea>
+                        <div class="form-error">Veuillez décrire votre motivation.</div>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="joinTerms" required>
+                        <label for="joinTerms">J'accepte que mes informations soient utilisées par le Lions Club Majunga pour traiter ma demande d'adhésion.</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary auth-submit">Envoyer ma demande</button>
+                </form>
+            </div>
+
+            <div class="join-modal-success" id="joinModalSuccess">
+                <div class="success-icon">✓</div>
+                <h3>Merci pour votre demande !</h3>
+                <p>Un membre du bureau du Lions Club Majunga vous contactera très prochainement pour finaliser votre adhésion.</p>
+                <button type="button" class="btn btn-primary" id="joinModalDone" style="margin-top:20px;">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo" style="margin-bottom:8px;">
+                        <div class="logo-icon">🦁</div>
+                        <div class="logo-text">
+                            <span class="logo-title" style="color:var(--white);">Lions Club</span>
+                            <span class="logo-subtitle" style="color:rgba(255,255,255,0.5);">Majunga</span>
+                        </div>
+                    </div>
+                    <p data-edit-id="footer-about">Le Lions Club Majunga œuvre depuis plus de 25 ans pour le bien-être de la communauté à travers des actions humanitaires, éducatives et sanitaires.</p>
+                    <div class="footer-social">
+                        <a href="#" title="Facebook">📘</a>
+                        <a href="#" title="Instagram">📸</a>
+                        <a href="#" title="Twitter">🐦</a>
+                        <a href="#" title="LinkedIn">💼</a>
+                        <a href="#" title="YouTube">🎬</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Liens rapides</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">→ Accueil</a></li>
+                        <li><a href="a-propos.html">→ À propos</a></li>
+                        <li><a href="actions.html">→ Nos Actions</a></li>
+                        <li><a href="projets.html">→ Nos Projets</a></li>
+                        <li><a href="evenements.html">→ Événements</a></li>
+                        <li><a href="galerie.html">→ Galerie</a></li>
+                        <li><a href="contact.html">→ Contact</a></li>
+                        <li><a href="rejoindre.html">→ Nous rejoindre</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Nos actions</h4>
+                    <ul class="footer-links">
+                        <li><a href="actions.html">→ Santé</a></li>
+                        <li><a href="actions.html">→ Éducation</a></li>
+                        <li><a href="actions.html">→ Aide alimentaire</a></li>
+                        <li><a href="actions.html">→ Environnement</a></li>
+                        <li><a href="actions.html">→ Soutien social</a></li>
+                        <li><a href="actions.html">→ Collecte de dons</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Coordonnées</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <span class="footer-contact-icon">📍</span>
+                            <span>Rue du Commerce, Majunga 401, Madagascar</span>
+                        </li>
+                        <li>
+                            <span class="footer-contact-icon">📞</span>
+                            <span>+261 34 00 000 00</span>
+                        </li>
+                        <li>
+                            <span class="footer-contact-icon">✉️</span>
+                            <span>contact@lionsclubmajunga.mg</span>
+                        </li>
+                    </ul>
+                    <div class="footer-hours">
+                        <h5>🕐 Horaires</h5>
+                        <p>Lundi – Vendredi : 08h00 – 17h00</p>
+                        <p>Samedi : 09h00 – 12h00</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 Lions Club Majunga. Tous droits réservés.</span>
+                <span>Conçu avec ❤️ pour la communauté</span>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" title="Retour en haut">↑</button>
+
+
+    <script src="content-loader.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Connectez-vous ou créez votre compte membre du Lions Club Majunga.">
+    <title>Connexion & Inscription | Lions Club Majunga</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!--
+      Style inspiré du shot Dribbble de Deepak Yadav (https://goo.gl/XRALsw),
+      adapté aux couleurs et au contenu du Lions Club Majunga.
+    -->
+    <section class="user user-auth-section">
+        <a href="index.html" class="logo user-auth-brand">
+            <div class="logo-icon">🦁</div>
+            <div class="logo-text">
+                <span class="logo-title">Lions Club</span>
+                <span class="logo-subtitle">Majunga</span>
+            </div>
+        </a>
+
+        <div class="auth-blob b1"></div>
+        <div class="auth-blob b2"></div>
+
+        <div class="user_options-container">
+            <div class="user_options-text">
+                <div class="user_options-unregistered">
+                    <h2 class="user_unregistered-title">Pas encore de compte ?</h2>
+                    <p class="user_unregistered-text">Créez votre compte membre pour suivre les actualités, participer aux événements et rejoindre les initiatives du Lions Club Majunga.</p>
+                    <button class="user_unregistered-signup" id="signup-button">S'inscrire</button>
+                </div>
+                <div class="user_options-registered">
+                    <h2 class="user_registered-title">Déjà membre ?</h2>
+                    <p class="user_registered-text">Connectez-vous pour accéder à votre espace, suivre nos projets et rester en contact avec l'équipe du club.</p>
+                    <button class="user_registered-login" id="login-button">Se connecter</button>
+                </div>
+            </div>
+
+            <div class="user_options-forms" id="user_options-forms">
+                <div class="user_forms-login">
+                    <h2 class="forms_title">Connexion</h2>
+                    <form class="forms_form" id="loginForm" novalidate>
+                        <fieldset class="forms_fieldset">
+                            <div class="forms_field">
+                                <input type="email" id="loginEmail" placeholder="Email" class="forms_field-input" required autofocus />
+                            </div>
+                            <div class="forms_field">
+                                <input type="password" id="loginPassword" placeholder="Mot de passe" class="forms_field-input" required />
+                            </div>
+                        </fieldset>
+                        <div class="forms_buttons">
+                            <button type="button" class="forms_buttons-forgot">Mot de passe oublié ?</button>
+                            <input type="submit" value="Connexion" class="forms_buttons-action">
+                        </div>
+                    </form>
+                </div>
+                <div class="user_forms-signup">
+                    <h2 class="forms_title">Inscription</h2>
+                    <form class="forms_form" id="signupForm" novalidate>
+                        <fieldset class="forms_fieldset">
+                            <div class="forms_field">
+                                <input type="text" id="signupName" placeholder="Nom complet" class="forms_field-input" required />
+                            </div>
+                            <div class="forms_field">
+                                <input type="email" id="signupEmail" placeholder="Email" class="forms_field-input" required />
+                            </div>
+                            <div class="forms_field">
+                                <input type="password" id="signupPassword" placeholder="Mot de passe" class="forms_field-input" required minlength="8" />
+                            </div>
+                        </fieldset>
+                        <div class="forms_buttons">
+                            <input type="submit" value="S'inscrire" class="forms_buttons-action">
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="content-loader.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

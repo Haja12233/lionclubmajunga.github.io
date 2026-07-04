@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Administration – Lions Club Majunga</title>
+<style>
+    :root {
+        --blue-dark:#003366; --blue-primary:#005a9c; --blue-medium:#1a73b5;
+        --yellow-primary:#f5a623; --yellow-light:#ffc857;
+        --gray-50:#f9fafb; --gray-100:#f3f4f6; --gray-200:#e5e7eb; --gray-400:#9ca3af;
+        --gray-500:#6b7280; --gray-700:#374151; --gray-900:#111827;
+        --radius:12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+        margin:0; font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+        background:var(--gray-100); color:var(--gray-900);
+    }
+    /* ---- LOGIN ---- */
+    #loginScreen {
+        min-height:100vh; display:flex; align-items:center; justify-content:center;
+        background:linear-gradient(135deg, var(--blue-dark), var(--blue-primary));
+    }
+    .login-card {
+        background:#fff; padding:44px 40px; border-radius:var(--radius); width:100%; max-width:380px;
+        box-shadow:0 20px 50px rgba(0,0,0,0.3); text-align:center;
+    }
+    .login-card .icon { font-size:2.6rem; margin-bottom:10px; }
+    .login-card h1 { font-size:1.3rem; margin:0 0 6px; color:var(--blue-dark); }
+    .login-card p { color:var(--gray-500); font-size:0.9rem; margin:0 0 20px; }
+    .login-card input {
+        width:100%; padding:12px 14px; border:1px solid var(--gray-200); border-radius:8px;
+        font-size:0.95rem; margin-bottom:14px;
+    }
+    .login-card button {
+        width:100%; padding:12px; border:none; border-radius:8px; cursor:pointer;
+        background:linear-gradient(135deg, var(--yellow-primary), var(--yellow-light));
+        color:var(--blue-dark); font-weight:700; font-size:0.95rem;
+    }
+    #loginError { color:#dc2626; font-size:0.85rem; margin-top:10px; display:none; }
+    .login-note { margin-top:18px; font-size:0.75rem; color:var(--gray-400); line-height:1.5; }
+
+    /* ---- APP LAYOUT ---- */
+    #app { display:none; min-height:100vh; }
+    .topbar {
+        position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between;
+        background:var(--blue-dark); color:#fff; padding:14px 24px;
+    }
+    .topbar h1 { font-size:1.05rem; margin:0; display:flex; align-items:center; gap:10px; }
+    .topbar .actions { display:flex; gap:10px; }
+    .topbar button, .topbar label {
+        background:rgba(255,255,255,0.12); color:#fff; border:1px solid rgba(255,255,255,0.25);
+        padding:8px 14px; border-radius:8px; font-size:0.82rem; cursor:pointer; font-weight:600;
+    }
+    .topbar button:hover, .topbar label:hover { background:rgba(255,255,255,0.22); }
+    .topbar .btn-logout { background:rgba(220,38,38,0.85); border-color:transparent; }
+
+    .layout { display:flex; align-items:flex-start; max-width:1400px; margin:0 auto; }
+    .sidebar {
+        width:280px; flex-shrink:0; background:#fff; min-height:calc(100vh - 57px);
+        border-right:1px solid var(--gray-200); padding:18px 0;
+    }
+    .sidebar-group { margin-bottom:6px; }
+    .sidebar-page-title {
+        padding:10px 20px; font-size:0.72rem; text-transform:uppercase; letter-spacing:1px;
+        color:var(--gray-400); font-weight:700;
+    }
+    .sidebar-item {
+        display:flex; align-items:center; gap:8px; padding:10px 20px; cursor:pointer;
+        font-size:0.87rem; color:var(--gray-700); border-left:3px solid transparent;
+    }
+    .sidebar-item:hover { background:var(--gray-50); }
+    .sidebar-item.active { background:#eef6ff; border-left-color:var(--blue-primary); color:var(--blue-primary); font-weight:700; }
+    .sidebar-item .tag {
+        font-size:0.65rem; padding:2px 7px; border-radius:20px; font-weight:700;
+        background:var(--gray-100); color:var(--gray-500);
+    }
+    .sidebar-item.has-changes .tag { background:#fef3c7; color:#92400e; }
+
+    .main { flex:1; padding:28px 32px; }
+    .editor-card {
+        background:#fff; border-radius:var(--radius); padding:26px 28px; box-shadow:0 1px 3px rgba(0,0,0,0.08);
+        max-width:900px;
+    }
+    .editor-card h2 { margin:0 0 4px; font-size:1.2rem; color:var(--blue-dark); }
+    .editor-card .meta { font-size:0.82rem; color:var(--gray-500); margin-bottom:18px; }
+    .editor-card .meta a { color:var(--blue-primary); font-weight:600; }
+    .editbox {
+        border:1px solid var(--gray-200); border-radius:8px; padding:16px; min-height:160px;
+        font-size:0.95rem; line-height:1.6; outline:none; background:#fffef9;
+    }
+    .editbox:focus { border-color:var(--blue-primary); box-shadow:0 0 0 3px rgba(0,90,156,0.12); }
+    .editbox img, .editbox svg { max-width:100%; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
+    .toolbar button {
+        padding:9px 16px; border-radius:8px; border:1px solid var(--gray-200); background:var(--gray-50);
+        font-size:0.83rem; font-weight:600; cursor:pointer; color:var(--gray-700);
+    }
+    .toolbar button:hover { background:var(--gray-100); }
+    .toolbar .btn-save {
+        background:linear-gradient(135deg, var(--blue-primary), var(--blue-medium)); color:#fff; border:none;
+    }
+    .toolbar .btn-reset { color:#b45309; border-color:#fde68a; background:#fffbeb; }
+    .toolbar .btn-danger { color:#b91c1c; border-color:#fecaca; background:#fef2f2; }
+    .save-msg {
+        display:none; margin-top:10px; padding:9px 14px; border-radius:8px; font-size:0.85rem;
+        background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0;
+    }
+    .help-box {
+        margin-top:18px; padding:14px 16px; background:#eff6ff; border-radius:8px; font-size:0.82rem;
+        color:#1e3a8a; line-height:1.6;
+    }
+    .welcome { max-width:700px; }
+    .welcome h2 { color:var(--blue-dark); }
+    .welcome ul { line-height:1.9; color:var(--gray-700); }
+
+    @media (max-width: 900px) {
+        .layout { flex-direction:column; }
+        .sidebar { width:100%; border-right:none; border-bottom:1px solid var(--gray-200); }
+        .main { padding:20px; }
+    }
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<div id="loginScreen">
+    <div class="login-card">
+        <div class="icon">🦁🔒</div>
+        <h1>Espace Administration</h1>
+        <p>Lions Club Majunga — Gestion du contenu du site</p>
+        <input type="password" id="passwordInput" placeholder="Mot de passe" autocomplete="off">
+        <button id="loginBtn">Se connecter</button>
+        <div id="loginError">Mot de passe incorrect.</div>
+        <div class="login-note">
+            Mot de passe par défaut : <strong>lions2025</strong><br>
+            ⚠️ Cette protection est basique (côté navigateur) : changez le mot de passe dans le fichier
+            <code>admin.html</code> avant une mise en ligne publique, et évitez de partager ce lien largement.
+        </div>
+    </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app">
+    <div class="topbar">
+        <h1>🦁 Administration — Lions Club Majunga</h1>
+        <div class="actions">
+            <label for="importFile">📥 Importer</label>
+            <input type="file" id="importFile" accept="application/json" style="display:none;">
+            <button id="exportBtn">📤 Exporter les données</button>
+            <button id="resetAllBtn" class="btn-logout">🗑️ Tout réinitialiser</button>
+        </div>
+    </div>
+
+    <div class="layout">
+        <div class="sidebar" id="sidebar"></div>
+        <div class="main" id="main">
+            <div class="editor-card welcome">
+                <h2>Bienvenue 👋</h2>
+                <p>Sélectionnez une zone de contenu à gauche pour la modifier.</p>
+                <ul>
+                    <li><strong>Textes</strong> (héro, à propos, coordonnées...) : cliquez dans la zone et modifiez directement le texte.</li>
+                    <li><strong>Listes de cartes</strong> (actions, projets, événements, galerie, témoignages, FAQ, avantages) : modifiez le texte de chaque carte, dupliquez un bloc pour en <strong>ajouter</strong>, ou supprimez-en un pour le <strong>retirer</strong>.</li>
+                    <li>Cliquez sur <strong>« Enregistrer »</strong> pour publier vos changements sur le site.</li>
+                    <li>Utilisez <strong>« Aperçu de la page »</strong> pour vérifier le résultat.</li>
+                </ul>
+                <div class="help-box">
+                    ℹ️ Les modifications sont enregistrées dans <strong>ce navigateur</strong> (localStorage). Pour les transférer
+                    vers un autre ordinateur, ou en cas de changement de navigateur, utilisez <strong>Exporter</strong> puis
+                    <strong>Importer</strong> le fichier sur l'autre poste. Pensez à faire un export régulièrement pour ne
+                    pas perdre vos modifications.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const ADMIN_PASSWORD = "lions2025";
+const REGISTRY = {"hero-text": {"type": "edit", "pages": ["index.html"], "default": "<h1 class=\"fade-up\">Ensemble, nous <span>servons</span> notre communauté</h1>\n                    <p class=\"fade-up\" style=\"transition-delay: 0.2s;\">\n                        Le Lions Club Majunga est une association de service qui œuvre pour le bien-être de la communauté\n                        à travers des actions humanitaires, éducatives et sanitaires. Rejoignez-nous pour faire la différence.\n                    </p>\n                    <div class=\"hero-buttons fade-up\" style=\"transition-delay: 0.4s;\">\n                        <a href=\"actions.html\" class=\"btn btn-primary\">Découvrir nos actions</a>\n                        <a href=\"rejoindre.html\" class=\"btn btn-secondary\">Devenir membre</a>\n                    </div>\n                    <div class=\"hero-stats fade-up\" style=\"transition-delay: 0.6s;\">\n                        <div class=\"hero-stat\">\n                            <div class=\"hero-stat-number\">25+</div>\n                            <div class=\"hero-stat-label\">Ans d'existence</div>\n                        </div>\n                        <div class=\"hero-stat\">\n                            <div class=\"hero-stat-number\">150+</div>\n                            <div class=\"hero-stat-label\">Projets réalisés</div>\n                        </div>\n                        <div class=\"hero-stat\">\n                            <div class=\"hero-stat-number\">5000+</div>\n                            <div class=\"hero-stat-label\">Bénéficiaires</div>\n                        </div>\n                    </div>", "label": "Accueil — Texte principal (héro)"}, "footer-about": {"type": "edit", "pages": ["index.html", "a-propos.html", "actions.html", "projets.html", "evenements.html", "rejoindre.html", "galerie.html", "contact.html"], "default": "Le Lions Club Majunga œuvre depuis plus de 25 ans pour le bien-être de la communauté à travers des actions humanitaires, éducatives et sanitaires.", "label": "Pied de page — Texte de présentation"}, "valeurs-grid": {"type": "list", "pages": ["index.html", "a-propos.html"], "default": "<div class=\"value-card fade-up\" style=\"transition-delay: 0.1s;\">\n                    <div class=\"value-icon\">❤️</div>\n                    <h3>Solidarité</h3>\n                    <p>Nous nous engageons à aider les plus démunis et à renforcer les liens sociaux au sein de notre communauté.</p>\n                </div>\n                <div class=\"value-card fade-up\" style=\"transition-delay: 0.2s;\">\n                    <div class=\"value-icon\">🌍</div>\n                    <h3>Service</h3>\n                    <p>Servir autrui est notre raison d'être. Nous consacrons notre temps et nos ressources au bien-être collectif.</p>\n                </div>\n                <div class=\"value-card fade-up\" style=\"transition-delay: 0.3s;\">\n                    <div class=\"value-icon\">🤝</div>\n                    <h3>Respect</h3>\n                    <p>Nous respectons la dignité de chaque individu et valorisons la diversité au sein de notre club et de la société.</p>\n                </div>\n                <div class=\"value-card fade-up\" style=\"transition-delay: 0.4s;\">\n                    <div class=\"value-icon\">💙</div>\n                    <h3>Humanité</h3>\n                    <p>L'humanité est au centre de nos préoccupations. Chaque action vise à améliorer la vie des personnes en difficulté.</p>\n                </div>\n                <div class=\"value-card fade-up\" style=\"transition-delay: 0.5s;\">\n                    <div class=\"value-icon\">⭐</div>\n                    <h3>Engagement</h3>\n                    <p>Nos membres sont profondément engagés à consacrer leur énergie pour les causes qui comptent vraiment.</p>\n                </div>\n                <div class=\"value-card fade-up\" style=\"transition-delay: 0.6s;\">\n                    <div class=\"value-icon\">🎯</div>\n                    <h3>Leadership</h3>\n                    <p>Nous développons le leadership chez nos membres afin qu'ils deviennent des acteurs positifs du changement.</p>\n                </div>", "label": "Nos valeurs (cartes)"}, "apropos-text": {"type": "edit", "pages": ["a-propos.html"], "default": "<span class=\"section-badge\">Qui sommes-nous</span>\n                    <h2>Lions Club <span style=\"color:var(--yellow-primary);\">Majunga</span></h2>\n                    <p>\n                        Fondé il y a plus de 25 ans, le Lions Club Majunga est l'une des associations de service les plus\n                        actives de la région de Boeny. Affilié au Lions Clubs International, notre club regroupe des femmes\n                        et des hommes engagés pour le développement communautaire.\n                    </p>\n                    <p>\n                        Notre mission est de servir la communauté à travers des actions concrètes dans les domaines de la\n                        santé, de l'éducation, de l'environnement et de l'aide aux personnes vulnérables.\n                    </p>\n                    <div class=\"about-features\">\n                        <div class=\"about-feature\">\n                            <span class=\"about-feature-icon\">🎯</span>\n                            <span>Mission humanitaire</span>\n                        </div>\n                        <div class=\"about-feature\">\n                            <span class=\"about-feature-icon\">👁️</span>\n                            <span>Vision solidaire</span>\n                        </div>\n                        <div class=\"about-feature\">\n                            <span class=\"about-feature-icon\">💎</span>\n                            <span>Valeurs fortes</span>\n                        </div>\n                        <div class=\"about-feature\">\n                            <span class=\"about-feature-icon\">🌍</span>\n                            <span>Réseau international</span>\n                        </div>\n                    </div>\n                    <a href=\"#actions\" class=\"btn btn-blue\">En savoir plus</a>", "label": "À propos — Texte principal"}, "actions-grid": {"type": "list", "pages": ["actions.html"], "default": "<div class=\"action-card fade-up\" style=\"transition-delay: 0.1s;\">\n                    <div class=\"action-img health\">🏥</div>\n                    <div class=\"action-body\">\n                        <h3>Santé</h3>\n                        <p>Campagnes de dépistage, soins médicaux gratuits, distribution de médicaments et sensibilisation à la santé.</p>\n                        <a href=\"#\" class=\"btn btn-outline btn-sm\">En savoir plus</a>\n                    </div>\n                </div>\n                <div class=\"action-card fade-up\" style=\"transition-delay: 0.2s;\">\n                    <div class=\"action-img education\">🎓</div>\n                    <div class=\"action-body\">\n                        <h3>Éducation</h3>\n                        <p>Soutien scolaire, fourniture de matériel pédagogique, bourses d'études et construction d'infrastructures éducatives.</p>\n                        <a href=\"#\" class=\"btn btn-outline btn-sm\">En savoir plus</a>\n                    </div>\n                </div>\n                <div class=\"action-card fade-up\" style=\"transition-delay: 0.3s;\">\n                    <div class=\"action-img food\">🍽️</div>\n                    <div class=\"action-body\">\n                        <h3>Aide alimentaire</h3>\n                        <p>Distribution de repas et de colis alimentaires aux familles vulnérables et aux enfants en situation de malnutrition.</p>\n                        <a href=\"#\" class=\"btn btn-outline btn-sm\">En savoir plus</a>\n                    </div>\n                </div>\n                <div class=\"action-card fade-up\" style=\"transition-delay: 0.4s;\">\n                    <div class=\"action-img environment\">🌱</div>\n                    <div class=\"action-body\">\n                        <h3>Environnement</h3>\n                        <p>Reboisement, sensibilisation écologique, nettoyage de plages et actions de protection de la biodiversité locale.</p>\n                        <a href=\"#\" class=\"btn btn-outline btn-sm\">En savoir plus</a>\n                    </div>\n                </div>\n                <div class=\"action-card fade-up\" style=\"transition-delay: 0.5s;\">\n                    <div class=\"action-img support\">🫶</div>\n                    <div class=\"action-body\">\n                        <h3>Soutien aux vulnérables</h3>\n                        <p>Accompagnement des personnes âgées, des orphelins et des personnes en situation de handicap.</p>\n                        <a href=\"#\" class=\"btn btn-outline btn-sm\">En savoir plus</a>\n                    </div>\n                </div>\n                <div class=\"action-card fade-up\" style=\"transition-delay: 0.6s;\">\n                    <div class=\"action-img donation\">💝</div>\n                    <div class=\"action-body\">\n                        <h3>Collecte de dons</h3>\n                        <p>Organisation de collectes de fonds et de dons matériels pour financer nos projets humanitaires.</p>\n                        <a href=\"#\" class=\"btn btn-outline btn-sm\">En savoir plus</a>\n                    </div>\n                </div>", "label": "Nos actions (cartes)"}, "projets-grid": {"type": "list", "pages": ["projets.html"], "default": "<div class=\"project-card fade-up\" style=\"transition-delay: 0.1s;\">\n                    <div class=\"project-img\">👁️</div>\n                    <div class=\"project-body\">\n                        <h3>Campagne de dépistage visuel</h3>\n                        <p>Distribution gratuite de lunettes et consultations ophtalmologiques pour plus de 500 bénéficiaires.</p>\n                        <div class=\"project-meta\">\n                            <span>📅 Mars 2025</span>\n                            <span>📍 Majunga ville</span>\n                        </div>\n                    </div>\n                </div>\n                <div class=\"project-card fade-up\" style=\"transition-delay: 0.2s;\">\n                    <div class=\"project-img\">📚</div>\n                    <div class=\"project-body\">\n                        <h3>Construction d'une bibliothèque</h3>\n                        <p>Mise en place d'une bibliothèque communautaire pour les enfants défavorisés du quartier d'Abattoir.</p>\n                        <div class=\"project-meta\">\n                            <span>📅 Janvier 2025</span>\n                            <span>📍 Quartier Abattoir</span>\n                        </div>\n                    </div>\n                </div>\n                <div class=\"project-card fade-up\" style=\"transition-delay: 0.3s;\">\n                    <div class=\"project-img\">🌳</div>\n                    <div class=\"project-body\">\n                        <h3>Reboisement de mangroves</h3>\n                        <p>Plantation de 2 000 palétuviers pour la restauration de l'écosystème côtier de la baie de Bombetoka.</p>\n                        <div class=\"project-meta\">\n                            <span>📅 Décembre 2024</span>\n                            <span>📍 Baie de Bombetoka</span>\n                        </div>\n                    </div>\n                </div>", "label": "Nos projets (cartes)"}, "evenements-grid": {"type": "list", "pages": ["evenements.html"], "default": "<div class=\"event-card fade-up\" style=\"transition-delay: 0.1s;\">\n                    <div class=\"event-date-badge\">\n                        <div class=\"day\">15</div>\n                        <div class=\"month\">Juillet 2025</div>\n                    </div>\n                    <div class=\"event-body\">\n                        <h3>Journée de dépistage gratuit</h3>\n                        <p>Consultations médicales gratuites ouvertes à toute la population : dépistage diabète, tension et vue.</p>\n                        <div class=\"event-details\">\n                            <div class=\"event-detail\">\n                                <span class=\"event-detail-icon\">🕐</span>\n                                <span>08h00 – 16h00</span>\n                            </div>\n                            <div class=\"event-detail\">\n                                <span class=\"event-detail-icon\">📍</span>\n                                <span>Place Mahabibo, Majunga</span>\n                            </div>\n                        </div>\n                        <a href=\"#contact\" class=\"btn btn-blue btn-sm\">Participer</a>\n                    </div>\n                </div>\n                <div class=\"event-card fade-up\" style=\"transition-delay: 0.2s;\">\n                    <div class=\"event-date-badge\">\n                        <div class=\"day\">28</div>\n                        <div class=\"month\">Août 2025</div>\n                    </div>\n                    <div class=\"event-body\">\n                        <h3>Gala de charité annuel</h3>\n                        <p>Soirée de gala pour collecter des fonds destinés à financer nos projets humanitaires pour l'année à venir.</p>\n                        <div class=\"event-details\">\n                            <div class=\"event-detail\">\n                                <span class=\"event-detail-icon\">🕐</span>\n                                <span>18h00 – 23h00</span>\n                            </div>\n                            <div class=\"event-detail\">\n                                <span class=\"event-detail-icon\">📍</span>\n                                <span>Hôtel de la Plage, Majunga</span>\n                            </div>\n                        </div>\n                        <a href=\"#contact\" class=\"btn btn-blue btn-sm\">Participer</a>\n                    </div>\n                </div>\n                <div class=\"event-card fade-up\" style=\"transition-delay: 0.3s;\">\n                    <div class=\"event-date-badge\">\n                        <div class=\"day\">10</div>\n                        <div class=\"month\">Sept 2025</div>\n                    </div>\n                    <div class=\"event-body\">\n                        <h3>Campagne de rentrée scolaire</h3>\n                        <p>Distribution de kits scolaires pour les enfants défavorisés : cahiers, stylos, sacs et uniformes.</p>\n                        <div class=\"event-details\">\n                            <div class=\"event-detail\">\n                                <span class=\"event-detail-icon\">🕐</span>\n                                <span>09h00 – 14h00</span>\n                            </div>\n                            <div class=\"event-detail\">\n                                <span class=\"event-detail-icon\">📍</span>\n                                <span>École publique Tsararano</span>\n                            </div>\n                        </div>\n                        <a href=\"#contact\" class=\"btn btn-blue btn-sm\">Participer</a>\n                    </div>\n                </div>", "label": "Événements (cartes)"}, "rejoindre-intro": {"type": "edit", "pages": ["rejoindre.html"], "default": "<span class=\"section-badge\" style=\"background:rgba(255,255,255,0.15); color:var(--yellow-primary);\">Nous rejoindre</span>\n                <h2 class=\"fade-up\">Pourquoi rejoindre le <span style=\"color:var(--yellow-primary);\">Lions Club</span> ?</h2>\n                <p class=\"fade-up\" style=\"transition-delay: 0.1s;\">Rejoindre le Lions Club Majunga, c'est s'engager pour une cause noble et intégrer une famille de cœur animée par le service.</p>", "label": "Nous rejoindre — Introduction"}, "rejoindre-benefits": {"type": "list", "pages": ["rejoindre.html"], "default": "<div class=\"join-benefit\">\n                        <span class=\"join-benefit-icon\">🫶</span>\n                        <span>Servir la communauté</span>\n                    </div>\n                    <div class=\"join-benefit\">\n                        <span class=\"join-benefit-icon\">🎯</span>\n                        <span>Développer son leadership</span>\n                    </div>\n                    <div class=\"join-benefit\">\n                        <span class=\"join-benefit-icon\">👥</span>\n                        <span>Rencontrer de nouvelles personnes</span>\n                    </div>\n                    <div class=\"join-benefit\">\n                        <span class=\"join-benefit-icon\">🌍</span>\n                        <span>Participer à des projets humanitaires</span>\n                    </div>\n                    <div class=\"join-benefit\">\n                        <span class=\"join-benefit-icon\">📈</span>\n                        <span>Développer ses compétences</span>\n                    </div>\n                    <div class=\"join-benefit\">\n                        <span class=\"join-benefit-icon\">🤝</span>\n                        <span>Intégrer un réseau international</span>\n                    </div>", "label": "Nous rejoindre — Avantages"}, "galerie-grid": {"type": "list", "pages": ["galerie.html"], "default": "<div class=\"gallery-item fade-up\" data-gallery=\"0\">\n                    <div class=\"gallery-placeholder g1\">🦁</div>\n                    <div class=\"gallery-overlay\"><span>🔍</span></div>\n                </div>\n                <div class=\"gallery-item fade-up\" data-gallery=\"1\" style=\"transition-delay: 0.1s;\">\n                    <div class=\"gallery-placeholder g2\">🎓</div>\n                    <div class=\"gallery-overlay\"><span>🔍</span></div>\n                </div>\n                <div class=\"gallery-item fade-up\" data-gallery=\"2\" style=\"transition-delay: 0.2s;\">\n                    <div class=\"gallery-placeholder g3\">🏥</div>\n                    <div class=\"gallery-overlay\"><span>🔍</span></div>\n                </div>\n                <div class=\"gallery-item fade-up\" data-gallery=\"3\" style=\"transition-delay: 0.3s;\">\n                    <div class=\"gallery-placeholder g4\">🌱</div>\n                    <div class=\"gallery-overlay\"><span>🔍</span></div>\n                </div>\n                <div class=\"gallery-item fade-up\" data-gallery=\"4\" style=\"transition-delay: 0.4s;\">\n                    <div class=\"gallery-placeholder g5\">🤝</div>\n                    <div class=\"gallery-overlay\"><span>🔍</span></div>\n                </div>\n                <div class=\"gallery-item fade-up\" data-gallery=\"5\" style=\"transition-delay: 0.5s;\">\n                    <div class=\"gallery-placeholder g6\">🎉</div>\n                    <div class=\"gallery-overlay\"><span>🔍</span></div>\n                </div>", "label": "Galerie (éléments)"}, "temoignages-grid": {"type": "list", "pages": ["galerie.html"], "default": "<div class=\"testimonial-card\">\n                        <div class=\"testimonial-stars\">★★★★★</div>\n                        <div class=\"testimonial-quote\">\"</div>\n                        <p class=\"testimonial-text\">Rejoindre le Lions Club Majunga a été l'une des meilleures décisions de ma vie. Servir la communauté aux côtés de personnes aussi engagées est une expérience extraordinaire.</p>\n                        <div class=\"testimonial-author\">\n                            <div class=\"testimonial-avatar av1\">JR</div>\n                            <div class=\"testimonial-info\">\n                                <h4>Jean Rakoto</h4>\n                                <span>Membre depuis 10 ans</span>\n                            </div>\n                        </div>\n                    </div>\n                    <div class=\"testimonial-card\">\n                        <div class=\"testimonial-stars\">★★★★★</div>\n                        <div class=\"testimonial-quote\">\"</div>\n                        <p class=\"testimonial-text\">Grâce au Lions Club, mes enfants ont pu bénéficier d'un suivi médical gratuit et de fournitures scolaires. Leur générosité a changé notre quotidien.</p>\n                        <div class=\"testimonial-author\">\n                            <div class=\"testimonial-avatar av2\">MN</div>\n                            <div class=\"testimonial-info\">\n                                <h4>Marie Nirina</h4>\n                                <span>Bénéficiaire</span>\n                            </div>\n                        </div>\n                    </div>\n                    <div class=\"testimonial-card\">\n                        <div class=\"testimonial-stars\">★★★★★</div>\n                        <div class=\"testimonial-quote\">\"</div>\n                        <p class=\"testimonial-text\">Notre partenariat avec le Lions Club Majunga est exemplaire. Leur sérieux, leur dévouement et leur transparence font d'eux un partenaire de confiance.</p>\n                        <div class=\"testimonial-author\">\n                            <div class=\"testimonial-avatar av3\">PR</div>\n                            <div class=\"testimonial-info\">\n                                <h4>Patrick Rabe</h4>\n                                <span>Partenaire – ONG locale</span>\n                            </div>\n                        </div>\n                    </div>\n                    <div class=\"testimonial-card\">\n                        <div class=\"testimonial-stars\">★★★★★</div>\n                        <div class=\"testimonial-quote\">\"</div>\n                        <p class=\"testimonial-text\">Le Lions Club m'a permis de développer mon leadership et de contribuer à des projets concrets pour le bien de notre ville. C'est une fierté d'en faire partie.</p>\n                        <div class=\"testimonial-author\">\n                            <div class=\"testimonial-avatar av1\">SA</div>\n                            <div class=\"testimonial-info\">\n                                <h4>Sophie Andria</h4>\n                                <span>Membre active</span>\n                            </div>\n                        </div>\n                    </div>\n                    <div class=\"testimonial-card\">\n                        <div class=\"testimonial-stars\">★★★★★</div>\n                        <div class=\"testimonial-quote\">\"</div>\n                        <p class=\"testimonial-text\">L'opération de dépistage visuel a transformé ma vie. J'ai reçu des lunettes gratuitement et je peux désormais lire et travailler normalement. Merci infiniment !</p>\n                        <div class=\"testimonial-author\">\n                            <div class=\"testimonial-avatar av2\">HR</div>\n                            <div class=\"testimonial-info\">\n                                <h4>Hery Razafy</h4>\n                                <span>Bénéficiaire</span>\n                            </div>\n                        </div>\n                    </div>\n                    <div class=\"testimonial-card\">\n                        <div class=\"testimonial-stars\">★★★★★</div>\n                        <div class=\"testimonial-quote\">\"</div>\n                        <p class=\"testimonial-text\">En tant que bénévole, j'ai découvert la force du collectif. Le Lions Club Majunga incarne véritablement l'esprit de solidarité et de service désintéressé.</p>\n                        <div class=\"testimonial-author\">\n                            <div class=\"testimonial-avatar av3\">TM</div>\n                            <div class=\"testimonial-info\">\n                                <h4>Tiana Mahefa</h4>\n                                <span>Bénévole</span>\n                            </div>\n                        </div>\n                    </div>", "label": "Témoignages (cartes)"}, "contact-info": {"type": "edit", "pages": ["contact.html"], "default": "<div class=\"contact-info-card\">\n                            <div class=\"contact-icon blue\">📍</div>\n                            <div>\n                                <h4>Notre adresse</h4>\n                                <p>Rue du Commerce, Majunga 401<br>Madagascar</p>\n                            </div>\n                        </div>\n                        <div class=\"contact-info-card\">\n                            <div class=\"contact-icon yellow\">📞</div>\n                            <div>\n                                <h4>Téléphone</h4>\n                                <p>+261 34 00 000 00<br>+261 32 00 000 00</p>\n                            </div>\n                        </div>\n                        <div class=\"contact-info-card\">\n                            <div class=\"contact-icon green\">✉️</div>\n                            <div>\n                                <h4>Email</h4>\n                                <p>contact@lionsclubmajunga.mg<br>info@lionsclubmajunga.mg</p>\n                            </div>\n                        </div>", "label": "Contact — Coordonnées"}, "faq-list": {"type": "list", "pages": ["contact.html"], "default": "<div class=\"faq-item fade-up\" style=\"transition-delay: 0.1s;\">\n                    <div class=\"faq-question\">\n                        <span>Qui peut devenir membre du Lions Club ?</span>\n                        <div class=\"faq-toggle\">+</div>\n                    </div>\n                    <div class=\"faq-answer\">\n                        <div class=\"faq-answer-text\">Toute personne majeure, de bonne moralité et animée par l'esprit de service peut rejoindre le Lions Club Majunga. L'adhésion se fait sur parrainage d'un membre existant, suivi d'une période d'intégration au sein du club.</div>\n                    </div>\n                </div>\n                <div class=\"faq-item fade-up\" style=\"transition-delay: 0.15s;\">\n                    <div class=\"faq-question\">\n                        <span>Comment rejoindre le club ?</span>\n                        <div class=\"faq-toggle\">+</div>\n                    </div>\n                    <div class=\"faq-answer\">\n                        <div class=\"faq-answer-text\">Pour rejoindre le Lions Club Majunga, vous pouvez nous contacter via le formulaire de contact ci-dessous, par téléphone ou en vous rendant à l'une de nos réunions. Un membre du bureau vous guidera dans les démarches d'adhésion.</div>\n                    </div>\n                </div>\n                <div class=\"faq-item fade-up\" style=\"transition-delay: 0.2s;\">\n                    <div class=\"faq-question\">\n                        <span>Les activités sont-elles bénévoles ?</span>\n                        <div class=\"faq-toggle\">+</div>\n                    </div>\n                    <div class=\"faq-answer\">\n                        <div class=\"faq-answer-text\">Oui, toutes les activités du Lions Club sont bénévoles. Nos membres donnent de leur temps et de leurs compétences gratuitement. Les cotisations des membres et les dons reçus servent exclusivement à financer les projets et actions humanitaires.</div>\n                    </div>\n                </div>\n                <div class=\"faq-item fade-up\" style=\"transition-delay: 0.25s;\">\n                    <div class=\"faq-question\">\n                        <span>Peut-on faire un don au Lions Club ?</span>\n                        <div class=\"faq-toggle\">+</div>\n                    </div>\n                    <div class=\"faq-answer\">\n                        <div class=\"faq-answer-text\">Absolument ! Le Lions Club Majunga accepte les dons financiers et matériels. Chaque don est utilisé de manière transparente pour nos projets communautaires. Contactez-nous pour en savoir plus sur les modalités de don.</div>\n                    </div>\n                </div>\n                <div class=\"faq-item fade-up\" style=\"transition-delay: 0.3s;\">\n                    <div class=\"faq-question\">\n                        <span>Comment participer aux événements ?</span>\n                        <div class=\"faq-toggle\">+</div>\n                    </div>\n                    <div class=\"faq-answer\">\n                        <div class=\"faq-answer-text\">Nos événements sont ouverts au public. Pour participer, il vous suffit de consulter le calendrier de nos événements sur cette page et de vous inscrire via le bouton « Participer » ou de nous contacter directement.</div>\n                    </div>\n                </div>", "label": "FAQ (questions/réponses)"}};
+
+const PAGE_LABELS = {
+    "index.html": "🏠 Accueil",
+    "a-propos.html": "ℹ️ À propos",
+    "actions.html": "🤲 Nos Actions",
+    "projets.html": "📌 Projets",
+    "evenements.html": "📅 Événements",
+    "rejoindre.html": "🌟 Nous rejoindre",
+    "galerie.html": "🖼️ Galerie",
+    "contact.html": "✉️ Contact"
+};
+const PAGE_ORDER = Object.keys(PAGE_LABELS);
+
+// ---------- LOGIN ----------
+const loginScreen = document.getElementById('loginScreen');
+const app = document.getElementById('app');
+const passwordInput = document.getElementById('passwordInput');
+const loginError = document.getElementById('loginError');
+
+document.getElementById('loginBtn').addEventListener('click', tryLogin);
+passwordInput.addEventListener('keydown', e => { if (e.key === 'Enter') tryLogin(); });
+
+function tryLogin() {
+    if (passwordInput.value === ADMIN_PASSWORD) {
+        sessionStorage.setItem('lc_admin_ok', '1');
+        showApp();
+    } else {
+        loginError.style.display = 'block';
+    }
+}
+
+if (sessionStorage.getItem('lc_admin_ok') === '1') showApp();
+
+function showApp() {
+    loginScreen.style.display = 'none';
+    app.style.display = 'block';
+    buildSidebar();
+}
+
+// ---------- STORAGE HELPERS ----------
+function getEditOverrides() {
+    try { return JSON.parse(localStorage.getItem('lc_edit_overrides') || '{}'); } catch(e) { return {}; }
+}
+function getListOverrides() {
+    try { return JSON.parse(localStorage.getItem('lc_list_overrides') || '{}'); } catch(e) { return {}; }
+}
+function setOverride(type, id, value) {
+    const key = type === 'edit' ? 'lc_edit_overrides' : 'lc_list_overrides';
+    const data = type === 'edit' ? getEditOverrides() : getListOverrides();
+    data[id] = value;
+    localStorage.setItem(key, JSON.stringify(data));
+}
+function clearOverride(type, id) {
+    const key = type === 'edit' ? 'lc_edit_overrides' : 'lc_list_overrides';
+    const data = type === 'edit' ? getEditOverrides() : getListOverrides();
+    delete data[id];
+    localStorage.setItem(key, JSON.stringify(data));
+}
+function currentValue(id) {
+    const info = REGISTRY[id];
+    const overrides = info.type === 'edit' ? getEditOverrides() : getListOverrides();
+    return overrides.hasOwnProperty(id) ? overrides[id] : info.default;
+}
+function hasOverride(id) {
+    const info = REGISTRY[id];
+    const overrides = info.type === 'edit' ? getEditOverrides() : getListOverrides();
+    return overrides.hasOwnProperty(id);
+}
+
+// ---------- SIDEBAR ----------
+function buildSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    sidebar.innerHTML = '';
+    PAGE_ORDER.forEach(page => {
+        const ids = Object.keys(REGISTRY).filter(id => REGISTRY[id].pages.includes(page));
+        if (!ids.length) return;
+        const group = document.createElement('div');
+        group.className = 'sidebar-group';
+        const title = document.createElement('div');
+        title.className = 'sidebar-page-title';
+        title.textContent = PAGE_LABELS[page];
+        group.appendChild(title);
+        ids.forEach(id => {
+            const item = document.createElement('div');
+            item.className = 'sidebar-item' + (hasOverride(id) ? ' has-changes' : '');
+            item.dataset.id = id;
+            item.innerHTML = `<span>${REGISTRY[id].label}</span>` +
+                `<span class="tag">${REGISTRY[id].type === 'list' ? 'liste' : 'texte'}</span>`;
+            item.addEventListener('click', () => selectRegion(id, item));
+            group.appendChild(item);
+        });
+        sidebar.appendChild(group);
+    });
+}
+
+function selectRegion(id, itemEl) {
+    document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
+    itemEl.classList.add('active');
+    renderEditor(id);
+}
+
+// ---------- EDITOR ----------
+function renderEditor(id) {
+    const info = REGISTRY[id];
+    const main = document.getElementById('main');
+    const previewPage = info.pages[0];
+    const isList = info.type === 'list';
+
+    main.innerHTML = `
+        <div class="editor-card">
+            <h2>${info.label}</h2>
+            <div class="meta">
+                Utilisé sur : ${info.pages.map(p => `<a href="${p}" target="_blank">${PAGE_LABELS[p] || p}</a>`).join(', ')}
+                ${hasOverride(id) ? ' · <strong style="color:#b45309;">modifié</strong>' : ' · contenu original'}
+            </div>
+            <div class="editbox" id="editbox" contenteditable="true">${currentValue(id)}</div>
+            <div class="toolbar">
+                <button class="btn-save" id="saveBtn">💾 Enregistrer</button>
+                ${isList ? '<button id="duplicateBtn">➕ Dupliquer le dernier bloc</button>' : ''}
+                <button class="btn-reset" id="resetBtn">↩️ Restaurer le contenu d'origine</button>
+                <button class="btn-danger" id="previewBtn">👁️ Aperçu de la page</button>
+            </div>
+            <div class="save-msg" id="saveMsg">✅ Modifications enregistrées et publiées sur le site.</div>
+            ${isList ? `<div class="help-box">💡 Astuce : cette zone contient plusieurs blocs/cartes. Cliquez dans un bloc pour éditer son texte.
+                Utilisez « Dupliquer le dernier bloc » pour en <strong>ajouter un nouveau</strong> (puis modifiez son contenu),
+                ou sélectionnez un bloc entier et supprimez-le (touche Suppr) pour le <strong>retirer</strong>.</div>` : ''}
+        </div>
+    `;
+
+    document.getElementById('saveBtn').addEventListener('click', () => {
+        const value = document.getElementById('editbox').innerHTML;
+        setOverride(info.type, id, value);
+        document.getElementById('saveMsg').style.display = 'block';
+        buildSidebar();
+        setTimeout(() => {
+            const msg = document.getElementById('saveMsg');
+            if (msg) msg.style.display = 'none';
+        }, 3000);
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+        if (!confirm('Restaurer le contenu original de cette zone ? Les modifications enregistrées seront perdues.')) return;
+        clearOverride(info.type, id);
+        renderEditor(id);
+        buildSidebar();
+    });
+
+    document.getElementById('previewBtn').addEventListener('click', () => {
+        window.open(previewPage, '_blank');
+    });
+
+    if (isList) {
+        document.getElementById('duplicateBtn').addEventListener('click', () => {
+            const box = document.getElementById('editbox');
+            const children = Array.from(box.children).filter(c => c.nodeType === 1);
+            if (!children.length) return;
+            const clone = children[children.length - 1].cloneNode(true);
+            box.appendChild(clone);
+            clone.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+    }
+}
+
+// ---------- EXPORT / IMPORT / RESET ----------
+document.getElementById('exportBtn').addEventListener('click', () => {
+    const data = {
+        lc_edit_overrides: getEditOverrides(),
+        lc_list_overrides: getListOverrides(),
+        exported_at: new Date().toISOString()
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'lions-club-contenu.json';
+    a.click();
+    URL.revokeObjectURL(url);
+});
+
+document.getElementById('importFile').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+        try {
+            const data = JSON.parse(reader.result);
+            if (data.lc_edit_overrides) localStorage.setItem('lc_edit_overrides', JSON.stringify(data.lc_edit_overrides));
+            if (data.lc_list_overrides) localStorage.setItem('lc_list_overrides', JSON.stringify(data.lc_list_overrides));
+            alert('Contenu importé avec succès.');
+            buildSidebar();
+            document.getElementById('main').innerHTML = '<div class="editor-card welcome"><h2>Import réussi ✅</h2><p>Sélectionnez une zone à gauche pour continuer.</p></div>';
+        } catch (err) {
+            alert('Fichier invalide.');
+        }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+});
+
+document.getElementById('resetAllBtn').addEventListener('click', () => {
+    if (!confirm('Réinitialiser TOUT le contenu du site à sa version d\\'origine ? Cette action est irréversible.')) return;
+    localStorage.removeItem('lc_edit_overrides');
+    localStorage.removeItem('lc_list_overrides');
+    buildSidebar();
+    document.getElementById('main').innerHTML = '<div class="editor-card welcome"><h2>Contenu réinitialisé ✅</h2><p>Sélectionnez une zone à gauche pour continuer.</p></div>';
+});
+</script>
+</body>
+</html>

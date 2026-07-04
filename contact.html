@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contactez le Lions Club Majunga : adresse, téléphone, email et formulaire de contact.">
+    <title>Contact – Lions Club Majunga</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="navbar-shell">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">🦁</div>
+                    <div class="logo-text">
+                        <span class="logo-title">Lions Club</span>
+                        <span class="logo-subtitle">Majunga</span>
+                    </div>
+                </a>
+
+                <nav class="nav" id="nav">
+                    <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Accueil</a></li>
+                    <li><a href="a-propos.html" class="nav-link">À propos</a></li>
+                    <li><a href="actions.html" class="nav-link">Nos Actions</a></li>
+                    <li><a href="projets.html" class="nav-link">Projets</a></li>
+                    <li><a href="evenements.html" class="nav-link">Événements</a></li>
+                    <li><a href="galerie.html" class="nav-link">Galerie</a></li>
+                    <li><a href="contact.html" class="nav-link active">Contact</a></li>
+                    </ul>
+                    <div class="nav-btn">
+                        <a href="rejoindre.html" class="btn btn-primary btn-sm">Nous rejoindre</a>
+                    </div>
+                </nav>
+
+                <div class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <section class="page-banner" style="background-image: linear-gradient(135deg, rgba(11,45,84,0.90) 0%, rgba(26,115,181,0.80) 55%, rgba(15,80,140,0.85) 100%), url('image/arriereplan-contact.jpg');">
+        <div class="page-banner-photo pos-top-right" style="background-image: url('image/galerie_1-2.webp');"></div>
+        <div class="page-banner-photo pos-top-left" style="background-image: url('image/pastilles-contact_2.jpg');"></div>
+        <div class="page-banner-photo pos-bottom-right" style="background-image: url('image/pastilles-contact_1.jpg');"></div>
+        <div class="page-banner-photo pos-bottom-left" style="background-image: url('image/education_1.webp');"></div>
+        <div class="container page-banner-content">
+            <div class="breadcrumb"><a href="index.html">Accueil</a> &nbsp;/&nbsp; Contact</div>
+            <h1>Contact</h1>
+            <div class="section-line"></div>
+            <p>Une question, une envie de nous rejoindre ou de collaborer ? Notre équipe vous répond rapidement.</p>
+        </div>
+    </section>
+
+<section class="section contact-section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Contact</span>
+                <h2 class="section-title">Prenez <span>contact</span> avec nous</h2>
+                <div class="section-line"></div>
+                <p class="section-desc">Une question ? Un projet ? Envie de nous rejoindre ? N'hésitez pas à nous écrire.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="fade-left">
+                    <div class="contact-info-cards" data-edit-id="contact-info">
+                        <div class="contact-info-card">
+                            <div class="contact-icon blue">📍</div>
+                            <div>
+                                <h4>Notre adresse</h4>
+                                <p>Rue du Commerce, Majunga 401<br>Madagascar</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-card">
+                            <div class="contact-icon yellow">📞</div>
+                            <div>
+                                <h4>Téléphone</h4>
+                                <p>+261 34 00 000 00<br>+261 32 00 000 00</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-card">
+                            <div class="contact-icon green">✉️</div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>contact@lionsclubmajunga.mg<br>info@lionsclubmajunga.mg</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link" title="Facebook">📘</a>
+                        <a href="#" class="social-link" title="Instagram">📸</a>
+                        <a href="#" class="social-link" title="Twitter">🐦</a>
+                        <a href="#" class="social-link" title="LinkedIn">💼</a>
+                        <a href="#" class="social-link" title="YouTube">🎬</a>
+                    </div>
+                    <div class="contact-map">
+                        📍
+                        <div class="contact-map-label">Lions Club Majunga – Rue du Commerce</div>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper fade-right">
+                    <h3>Envoyez-nous un message</h3>
+                    <p>Remplissez le formulaire ci-dessous et nous vous répondrons dans les plus brefs délais.</p>
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="lastName">Nom *</label>
+                                <input type="text" id="lastName" placeholder="Votre nom" required>
+                                <div class="form-error">Veuillez entrer votre nom.</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="firstName">Prénom *</label>
+                                <input type="text" id="firstName" placeholder="Votre prénom" required>
+                                <div class="form-error">Veuillez entrer votre prénom.</div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" placeholder="votre@email.com" required>
+                                <div class="form-error">Veuillez entrer un email valide.</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Téléphone</label>
+                                <input type="tel" id="phone" placeholder="+261 34 00 000 00">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Sujet *</label>
+                            <select id="subject" required>
+                                <option value="">Sélectionnez un sujet</option>
+                                <option value="adhesion">Demande d'adhésion</option>
+                                <option value="don">Faire un don</option>
+                                <option value="benevolat">Devenir bénévole</option>
+                                <option value="partenariat">Proposition de partenariat</option>
+                                <option value="evenement">Participer à un événement</option>
+                                <option value="information">Demande d'information</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                            <div class="form-error">Veuillez sélectionner un sujet.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" placeholder="Écrivez votre message ici..." required></textarea>
+                            <div class="form-error">Veuillez écrire votre message.</div>
+                        </div>
+                        <button type="submit" class="btn btn-blue" style="width:100%; justify-content:center;">
+                            Envoyer le message
+                        </button>
+                    </form>
+                    <div class="form-success" id="formSuccess">
+                        ✅ Votre message a été envoyé avec succès ! Nous vous répondrons dans les plus brefs délais.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<section class="section" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">FAQ</span>
+                <h2 class="section-title">Questions <span>fréquentes</span></h2>
+                <div class="section-line"></div>
+                <p class="section-desc">Trouvez les réponses aux questions les plus souvent posées sur le Lions Club Majunga.</p>
+            </div>
+            <div class="faq-container" data-list-id="faq-list">
+                <div class="faq-item fade-up" style="transition-delay: 0.1s;">
+                    <div class="faq-question">
+                        <span>Qui peut devenir membre du Lions Club ?</span>
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-text">Toute personne majeure, de bonne moralité et animée par l'esprit de service peut rejoindre le Lions Club Majunga. L'adhésion se fait sur parrainage d'un membre existant, suivi d'une période d'intégration au sein du club.</div>
+                    </div>
+                </div>
+                <div class="faq-item fade-up" style="transition-delay: 0.15s;">
+                    <div class="faq-question">
+                        <span>Comment rejoindre le club ?</span>
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-text">Pour rejoindre le Lions Club Majunga, vous pouvez nous contacter via le formulaire de contact ci-dessous, par téléphone ou en vous rendant à l'une de nos réunions. Un membre du bureau vous guidera dans les démarches d'adhésion.</div>
+                    </div>
+                </div>
+                <div class="faq-item fade-up" style="transition-delay: 0.2s;">
+                    <div class="faq-question">
+                        <span>Les activités sont-elles bénévoles ?</span>
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-text">Oui, toutes les activités du Lions Club sont bénévoles. Nos membres donnent de leur temps et de leurs compétences gratuitement. Les cotisations des membres et les dons reçus servent exclusivement à financer les projets et actions humanitaires.</div>
+                    </div>
+                </div>
+                <div class="faq-item fade-up" style="transition-delay: 0.25s;">
+                    <div class="faq-question">
+                        <span>Peut-on faire un don au Lions Club ?</span>
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-text">Absolument ! Le Lions Club Majunga accepte les dons financiers et matériels. Chaque don est utilisé de manière transparente pour nos projets communautaires. Contactez-nous pour en savoir plus sur les modalités de don.</div>
+                    </div>
+                </div>
+                <div class="faq-item fade-up" style="transition-delay: 0.3s;">
+                    <div class="faq-question">
+                        <span>Comment participer aux événements ?</span>
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-text">Nos événements sont ouverts au public. Pour participer, il vous suffit de consulter le calendrier de nos événements sur cette page et de vous inscrire via le bouton « Participer » ou de nous contacter directement.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo" style="margin-bottom:8px;">
+                        <div class="logo-icon">🦁</div>
+                        <div class="logo-text">
+                            <span class="logo-title" style="color:var(--white);">Lions Club</span>
+                            <span class="logo-subtitle" style="color:rgba(255,255,255,0.5);">Majunga</span>
+                        </div>
+                    </div>
+                    <p data-edit-id="footer-about">Le Lions Club Majunga œuvre depuis plus de 25 ans pour le bien-être de la communauté à travers des actions humanitaires, éducatives et sanitaires.</p>
+                    <div class="footer-social">
+                        <a href="#" title="Facebook">📘</a>
+                        <a href="#" title="Instagram">📸</a>
+                        <a href="#" title="Twitter">🐦</a>
+                        <a href="#" title="LinkedIn">💼</a>
+                        <a href="#" title="YouTube">🎬</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Liens rapides</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">→ Accueil</a></li>
+                        <li><a href="a-propos.html">→ À propos</a></li>
+                        <li><a href="actions.html">→ Nos Actions</a></li>
+                        <li><a href="projets.html">→ Nos Projets</a></li>
+                        <li><a href="evenements.html">→ Événements</a></li>
+                        <li><a href="galerie.html">→ Galerie</a></li>
+                        <li><a href="contact.html">→ Contact</a></li>
+                        <li><a href="rejoindre.html">→ Nous rejoindre</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Nos actions</h4>
+                    <ul class="footer-links">
+                        <li><a href="actions.html">→ Santé</a></li>
+                        <li><a href="actions.html">→ Éducation</a></li>
+                        <li><a href="actions.html">→ Aide alimentaire</a></li>
+                        <li><a href="actions.html">→ Environnement</a></li>
+                        <li><a href="actions.html">→ Soutien social</a></li>
+                        <li><a href="actions.html">→ Collecte de dons</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Coordonnées</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <span class="footer-contact-icon">📍</span>
+                            <span>Rue du Commerce, Majunga 401, Madagascar</span>
+                        </li>
+                        <li>
+                            <span class="footer-contact-icon">📞</span>
+                            <span>+261 34 00 000 00</span>
+                        </li>
+                        <li>
+                            <span class="footer-contact-icon">✉️</span>
+                            <span>contact@lionsclubmajunga.mg</span>
+                        </li>
+                    </ul>
+                    <div class="footer-hours">
+                        <h5>🕐 Horaires</h5>
+                        <p>Lundi – Vendredi : 08h00 – 17h00</p>
+                        <p>Samedi : 09h00 – 12h00</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 Lions Club Majunga. Tous droits réservés.</span>
+                <span>Conçu avec ❤️ pour la communauté</span>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" title="Retour en haut">↑</button>
+
+
+    <script src="content-loader.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
